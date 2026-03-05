@@ -1,0 +1,516 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="image-container ">
+  <img src="{% static 'img/carou.jpg' %}" class=" w-100 img-fluid mb-5" alt="">
+  <div class="overlay-text justify-content-center">
+    <p>Marriage Overview</p>
+  </div>
+</div>
+
+
+<div class="container">
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+  <li class="nav-item" role="presentation">
+      <a class="nav-link tab-link active" id="form-a-tab" data-bs-toggle="tab" href="#form-a" role="tab">Form A</a>
+  </li>
+  <li class="nav-item" role="presentation">
+      <a class="nav-link tab-link" id="form-b-tab" data-bs-toggle="tab" href="#form-b" role="tab">Form B</a>
+  </li>
+  <li class="nav-item" role="presentation">
+      <a class="nav-link tab-link" id="form-c-tab" data-bs-toggle="tab" href="#form-c" role="tab">Form C</a>
+  </li>
+  <li class="nav-item" role="presentation">
+      <a class="nav-link tab-link" id="form-d-tab" data-bs-toggle="tab" href="#form-d" role="tab">Form D</a>
+  </li>
+</ul>
+
+</div>
+
+
+
+
+
+
+<div class="tab-content mt-3" id="myTabContent">
+  <div class="tab-pane fade show active" id="form-a" role="tabpanel">
+    <div class="container-fluid px-5 my-5">
+
+      <div class="table-responsive shadow" id="marriage-details">
+        <table class="table table-light  table-hover">
+          <thead>
+            <tr>
+              <th scope="col">Id</th>
+              <th scope="col">Groom or Bride Name</th>
+              <th scope="col">Date</th>             
+              <th scope="col">Father Name</th>
+              <th scope="col">Parents</th>
+              <th scope="col"></th>
+          </tr>
+          </thead>
+          <tbody>
+            {% for soc in formA %}
+                  <tr>
+                    <td>{{ soc.id }}</td>
+                      <td>{{ soc.bride_or_groom_name }}</td>
+                        <td>{{ soc.date  }}</td>
+                      <td>{{ soc.father_name }} </td>
+                        <td>{{ soc.father_parent_name }} & {{ soc.mother_parent_name }}</td>
+                      <td class="text-center">          <button class="primary-button btn-1" data-bs-toggle="modal" data-bs-target="#signOfConsentModal" 
+                        onclick="loadConsentDetails({ 
+                          place: '{{ soc.place }}',
+                          date: '{{ soc.date }}',
+                          church_name: '{{ soc.church_name }}',
+                          father_name: '{{ soc.father_name }}',
+                          bride_or_groom_name: '{{ soc.bride_or_groom_name }}',
+                          house_name: '{{ soc.house_name }}',
+                          baptism_name: '{{ soc.baptism_name }}',
+                          father_parent_name: '{{ soc.father_parent_name }}',
+                          mother_parent_name: '{{ soc.mother_parent_name }}',
+                          date_of_birth: '{{ soc.date_of_birth }}',
+                          baptism_date_place: '{{ soc.baptism_date_place }}',
+                          date_of_proposed_consent: '{{ soc.date_of_proposed_consent }}',
+                          vacancy_permission: '{{ soc.vacancy_permission }}',
+                          id: '{{soc.id}}'
+                        })">
+                        Show Full Details
+                      </button></td>
+                  </tr>
+                  {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+
+
+
+  <div class="tab-pane fade show" id="form-b" role="tabpanel">
+    <div class="container-fluid px-5 my-5">
+      <div class="table-responsive shadow" id="marriage-details">
+        <table class="table table-light  table-hover">
+          <thead>
+            <tr>
+              <th scope="col">Id</th>
+              <th scope="col">Groom or Bride Name</th>
+              <th scope="col">Date</th>             
+              <th scope="col">Father Name</th>
+              <th scope="col">Parents</th>
+              <th scope="col"></th>
+          </tr>
+          </thead>
+          <tbody>
+            {% for ma in formB %}
+                  <tr>
+                    <td>{{ ma.id }}</td>
+                      <td>{{ ma.bride_or_groom_name }}</td>
+                        <td>{{ ma.date  }}</td>
+                      <td>{{ ma.father_name }} </td>
+                        <td>{{ ma.father_parent_name }} & {{ ma.mother_parent_name }}</td>
+                      <td class="text-center">          <button class="primary-button btn-1" data-bs-toggle="modal" data-bs-target="#MariageAdvertisement" 
+                        onclick="loadadvertisementDetails({ 
+                          place: '{{ ma.place }}',
+                          date: '{{ ma.date }}',
+                          church_name: '{{ ma.church_name }}',
+                          father_name: '{{ ma.father_name }}',
+                          bride_or_groom_name: '{{ ma.bride_or_groom_name }}',
+                          house_name: '{{ ma.house_name }}',
+                          baptism_name: '{{ ma.baptism_name }}',
+                          father_parent_name: '{{ ma.father_parent_name }}',
+                          mother_parent_name: '{{ ma.mother_parent_name }}',
+                          date_of_birth: '{{ ma.date_of_birth }}',
+                          baptism_date_place: '{{ ma.baptism_date_place }}',
+                          date_of_proposed_consent: '{{ ma.date_of_proposed_consent }}',
+                          vacancy_permission: '{{ ma.vacancy_permission }}',
+                          id: '{{ma.id}}'
+                        })">
+                        Show Full Details
+                      </button></td>
+                  </tr>
+                  {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+</div>
+<div class="tab-pane fade show" id="form-c" role="tabpanel">
+   
+  <div class="container-fluid px-5 my-5">
+
+    <div class="table-responsive shadow" id="marriage-details">
+      <table class="table table-light  table-hover">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Groom or Bride Name</th>
+            <th scope="col">Date</th>             
+            <th scope="col">Father Name</th>
+            <th scope="col">Parents</th>
+            <th scope="col"></th>
+        </tr>
+        </thead>
+        <tbody>
+          {% for kk in formC %}
+                <tr>
+                  <td>{{ kk.id }}</td>
+                    <td>{{ kk.bride_or_groom_name }}</td>
+                      <td>{{ kk.date  }}</td>
+                    <td>{{ kk.father_name }} </td>
+                      <td>{{ kk.father_parent_name }} & {{ kk.mother_parent_name }}</td>
+                    <td class="text-center">          <button class="primary-button btn-1" data-bs-toggle="modal" data-bs-target="#kettukkuri" 
+                      onclick="loadkettukkuriDetails({ 
+                        place: '{{ kk.place }}',
+                        date: '{{ kk.date }}',
+                        church_name: '{{ kk.church_name }}',
+                        father_name: '{{ kk.father_name }}',
+                        bride_or_groom_name: '{{ kk.bride_or_groom_name }}',
+                        house_name: '{{ kk.house_name }}',
+                        baptism_name: '{{ kk.baptism_name }}',
+                        father_parent_name: '{{ kk.father_parent_name }}',
+                        mother_parent_name: '{{ kk.mother_parent_name }}',
+                        date_of_birth: '{{ kk.date_of_birth }}',
+                        baptism_date_place: '{{ kk.baptism_date_place }}',
+                        date_of_proposed_consent: '{{ kk.date_of_proposed_consent }}',
+                        vacancy_permission: '{{ kk.vacancy_permission }}',
+                        id: '{{kk.id}}'
+                      })">
+                      Show Full Details
+                    </button></td>
+                </tr>
+                {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="tab-pane fade show" id="form-d" role="tabpanel">
+  <div class="container-fluid px-5 mb-5">
+    <!-- Filter and Sort Options -->
+    <nav class="navbar">
+      <div class="container">
+        <!-- "All Certificates" button at the start -->
+        <div class="d-flex justify-content-lg-start mb-3">
+          <button type="submit" class="primary-button mb-3 me-2">All Certificates</button>
+          <a href="{% url 'export_to_excel' %}"  class=" mb-3 me-2">
+           <button class="primary-button">Export to Excel</button> 
+          </a>
+  
+        </div>
+    
+        <!-- Search Bar, Filter Dropdown, and Go Button -->
+        <div class="d-flex flex-column">
+          <!-- Search Bar -->
+          <form class="d-flex mb-3 for-m">
+            <input class="form-control me-1 rounded-pill text-truncate" type="search" name="filter_search" placeholder="Search by Groom Name, Bride Name, Marriage Date" aria-label="Search" value="{{ filter_search }}">
+            <button class="btn border-0" type="submit">
+              <i class="fa fa-search" aria-hidden="true"></i>
+            </button>
+          </form>
+    
+          <!-- Filter Dropdown and Go Button -->
+          <div class="d-block align-items-end">
+            <div class="btn-group justify-content-end me-2">
+              <button type="button" class="btn dropdown-toggle dropdown-toggle-split rounded-pill text-dark " data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 0.875em;border: 1px solid #ced4da; box-shadow: 0px 2px 5px var(--bs-gray-500);">
+                <span class="text-dark">Filter</span>
+              </button>
+              <ul class="dropdown-menu" name="sort_by">
+                <li><a class="dropdown-item" href="?sort_by=groom_name{% if filter_search %}&filter_search={{ filter_search }}{% endif %}#marriage-details">Sort by Groom Name</a></li>
+                <li><a class="dropdown-item" href="?sort_by=groom_father_name{% if filter_search %}&filter_search={{ filter_search }}{% endif %}#marriage-details">Sort by Groom Father Name</a></li>
+                <li><a class="dropdown-item" href="?sort_by=bride_name{% if filter_search %}&filter_search={{ filter_search }}{% endif %}#marriage-details">Sort by Bride Name</a></li>
+                <li><a class="dropdown-item" href="?sort_by=bride_father_name{% if filter_search %}&filter_search={{ filter_search }}{% endif %}#marriage-details">Sort by Bride Father Name</a></li>
+                <li><a class="dropdown-item" href="?sort_by=vaidh_name{% if filter_search %}&filter_search={{ filter_search }}{% endif %}#marriage-details">Sort by Achan Name</a></li>
+  
+              </ul>
+            
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+      <div class="table-responsive shadow" id="marriage-details">
+        <table class="table table-light  table-hover">
+        <thead>
+          <tr>
+            <th scope="col">Krama Number <br><br></th>
+            <th scope="col" class="text-truncate">Groom Name <br>
+                                                  Father Name <br>
+                                                  Mother Name</th>
+            <th scope="col">Parish <br><br></th>             
+            <th scope="col">Date of Birth <br>
+                            Date of Baptism</th>
+            <th scope="col" class="text-truncate">Bride Name <br>
+                                                  Father Name <br>
+                                                  Mother Name</th>
+            <th scope="col">Parish <br><br></th>             
+            <th scope="col">Date of Birth <br>
+              Date of Baptism</th>
+            <th scope="col">Marriage Date <br><br></th>
+            <th scope="col">Witness Name <br>
+                            Witness House Name</th>
+            <th scope="col">Achan Name <br><br></th>
+        </tr>
+        </thead>
+        <tbody>
+          {% for marriage in data %}
+                <tr>
+                  <td>{{ marriage.krama_number }}</td>
+                    <td><a href="{% url 'marriage_certification' marriage.id %}">{{ marriage.groom_name }} <br> <br>
+                                                                                  {{ marriage.groom_father_name }} <br> <br>
+                                                                                  {{ marriage.bride_father_name }} </a></td>
+                      <td>{{ marriage.groom_parish_name  }}</td>
+                    <td>{{ marriage.groom_date_of_birth }} <br>
+                      {{ marriage.groom_baptism_date }}</td>
+                      <td><a href="{% url 'marriage_certification' marriage.id %}">{{ marriage.bride_name }} <br> <br>
+                                                                                  {{ marriage.bride_father_name }} <br> <br>
+                                                                                  {{ marriage.bride_mother_name }} </a></td>
+                    <td>{{ marriage.bride_parish_name  }}</td>
+                    <td>{{ marriage.bride_date_of_birth }} <br>
+                      {{ marriage.bride_baptism_date }}</td>
+                    <td>{{ marriage.marriage_date }}</td>
+                    <td>{{ marriage.first_witness_name  }} - {{ marriage.first_witness_house  }} <br> <br>
+                      {{ marriage.second_witness_name  }} - {{ marriage.second_witness_house  }}</td>
+                    <td>{{ marriage.vaidh_name  }}</td>
+                </tr>
+                {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="signOfConsentModal" tabindex="-1" aria-labelledby="signOfConsentModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="signOfConsentModalLabel">Sign of Consent Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <dl class="row">
+          <dt class="col-sm-4">Place</dt>
+          <dd class="col-sm-8" id="modal-place"></dd>
+          
+          <dt class="col-sm-4">Date</dt>
+          <dd class="col-sm-8" id="modal-date"></dd>
+          
+          <dt class="col-sm-4">Church Name</dt>
+          <dd class="col-sm-8" id="modal-church-name"></dd>
+          
+          <dt class="col-sm-4">Father Name</dt>
+          <dd class="col-sm-8" id="modal-father-name"></dd>
+          
+          <dt class="col-sm-4">Bride/Groom Name</dt>
+          <dd class="col-sm-8" id="modal-bride-or-groom-name"></dd>
+          
+          <dt class="col-sm-4">House Name</dt>
+          <dd class="col-sm-8" id="modal-house-name"></dd>
+          
+          <dt class="col-sm-4">Baptism Name</dt>
+          <dd class="col-sm-8" id="modal-baptism-name"></dd>
+          
+          <dt class="col-sm-4">Father's Parent Name</dt>
+          <dd class="col-sm-8" id="modal-father-parent-name"></dd>
+          
+          <dt class="col-sm-4">Mother's Parent Name</dt>
+          <dd class="col-sm-8" id="modal-mother-parent-name"></dd>
+          
+          <dt class="col-sm-4">Date of Birth</dt>
+          <dd class="col-sm-8" id="modal-date-of-birth"></dd>
+          
+          <dt class="col-sm-4">Baptism Date & Place</dt>
+          <dd class="col-sm-8" id="modal-baptism-date-place"></dd>
+          
+          <dt class="col-sm-4">Date of Proposed Consent</dt>
+          <dd class="col-sm-8" id="modal-date-of-proposed-consent"></dd>
+          
+          <dt class="col-sm-4">Vacancy Permission</dt>
+          <dd class="col-sm-8" id="modal-vacancy-permission"></dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-generate-cert" href="#"><button class="primary-button btn-1">Create Certificate</button></a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="MariageAdvertisement" tabindex="-1" aria-labelledby="MariageAdvertisementLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="MariageAdvertisementLabel">Mariage Advertisement Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <dl class="row">
+          <dt class="col-sm-4">Place</dt>
+          <dd class="col-sm-8" id="ma-modal-place"></dd>
+          
+          <dt class="col-sm-4">Date</dt>
+          <dd class="col-sm-8" id="ma-modal-date"></dd>
+          
+          <dt class="col-sm-4">Church Name</dt>
+          <dd class="col-sm-8" id="ma-modal-church-name"></dd>
+          
+          <dt class="col-sm-4">Father Name</dt>
+          <dd class="col-sm-8" id="ma-modal-father-name"></dd>
+          
+          <dt class="col-sm-4">Bride/Groom Name</dt>
+          <dd class="col-sm-8" id="ma-modal-bride-or-groom-name"></dd>
+          
+          <dt class="col-sm-4">House Name</dt>
+          <dd class="col-sm-8" id="ma-modal-house-name"></dd>
+          
+          <dt class="col-sm-4">Baptism Name</dt>
+          <dd class="col-sm-8" id="ma-modal-baptism-name"></dd>
+          
+          <dt class="col-sm-4">Father's Parent Name</dt>
+          <dd class="col-sm-8" id="ma-modal-father-parent-name"></dd>
+          
+          <dt class="col-sm-4">Mother's Parent Name</dt>
+          <dd class="col-sm-8" id="ma-modal-mother-parent-name"></dd>
+          
+          <dt class="col-sm-4">Date of Birth</dt>
+          <dd class="col-sm-8" id="ma-modal-date-of-birth"></dd>
+          
+          <dt class="col-sm-4">Baptism Date & Place</dt>
+          <dd class="col-sm-8" id="ma-modal-baptism-date-place"></dd>
+          
+          <dt class="col-sm-4">Date of Proposed Consent</dt>
+          <dd class="col-sm-8" id="ma-modal-date-of-proposed-consent"></dd>
+          
+          <dt class="col-sm-4">Vacancy Permission</dt>
+          <dd class="col-sm-8" id="ma-modal-vacancy-permission"></dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <a id="ma-modal-generate-cert" href="#"><button class="primary-button btn-1">Create Certificate</button></a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="kettukkuri" tabindex="-1" aria-labelledby="kettukkuriLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="MariageAdvertisementLabel">ദേശകുറി / കെട്ടുകുറി </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <dl class="row">
+          <dt class="col-sm-4">Place</dt>
+          <dd class="col-sm-8" id="kk-modal-place"></dd>
+          
+          <dt class="col-sm-4">Date</dt>
+          <dd class="col-sm-8" id="kk-modal-date"></dd>
+          
+          <dt class="col-sm-4">Church Name</dt>
+          <dd class="col-sm-8" id="kk-modal-church-name"></dd>
+          
+          <dt class="col-sm-4">Father Name</dt>
+          <dd class="col-sm-8" id="kk-modal-father-name"></dd>
+          
+          <dt class="col-sm-4">Bride/Groom Name</dt>
+          <dd class="col-sm-8" id="kk-modal-bride-or-groom-name"></dd>
+          
+          <dt class="col-sm-4">House Name</dt>
+          <dd class="col-sm-8" id="kk-modal-house-name"></dd>
+          
+          <dt class="col-sm-4">Baptism Name</dt>
+          <dd class="col-sm-8" id="kk-modal-baptism-name"></dd>
+          
+          <dt class="col-sm-4">Father's Parent Name</dt>
+          <dd class="col-sm-8" id="kk-modal-father-parent-name"></dd>
+          
+          <dt class="col-sm-4">Mother's Parent Name</dt>
+          <dd class="col-sm-8" id="kk-modal-mother-parent-name"></dd>
+          
+          <dt class="col-sm-4">Date of Birth</dt>
+          <dd class="col-sm-8" id="kk-modal-date-of-birth"></dd>
+          
+          <dt class="col-sm-4">Baptism Date & Place</dt>
+          <dd class="col-sm-8" id="kk-modal-baptism-date-place"></dd>
+          
+          <dt class="col-sm-4">Date of Proposed Consent</dt>
+          <dd class="col-sm-8" id="kk-modal-date-of-proposed-consent"></dd>
+          
+          <dt class="col-sm-4">Vacancy Permission</dt>
+          <dd class="col-sm-8" id="kk-modal-vacancy-permission"></dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <a id="kk-modal-generate-cert" href="#"><button class="primary-button btn-1">Create Certificate</button></a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+  function loadConsentDetails(soc) {
+    document.getElementById('modal-place').innerText = soc.place;
+    document.getElementById('modal-date').innerText = soc.date;
+    document.getElementById('modal-church-name').innerText = soc.church_name;
+    document.getElementById('modal-father-name').innerText = soc.father_name;
+    document.getElementById('modal-bride-or-groom-name').innerText = soc.bride_or_groom_name;
+    document.getElementById('modal-house-name').innerText = soc.house_name;
+    document.getElementById('modal-baptism-name').innerText = soc.baptism_name;
+    document.getElementById('modal-father-parent-name').innerText = soc.father_parent_name;
+    document.getElementById('modal-mother-parent-name').innerText = soc.mother_parent_name;
+    document.getElementById('modal-date-of-birth').innerText = soc.date_of_birth;
+    document.getElementById('modal-baptism-date-place').innerText = soc.baptism_date_place;
+    document.getElementById('modal-date-of-proposed-consent').innerText = soc.date_of_proposed_consent;
+    document.getElementById('modal-vacancy-permission').innerText = soc.vacancy_permission;
+    document.getElementById('modal-generate-cert').href = `/church-admin/generate_sign_of_consent/${soc.id}/`;
+  }
+  function loadadvertisementDetails(ma) {
+    document.getElementById('ma-modal-place').innerText = ma.place;
+    document.getElementById('ma-modal-date').innerText = ma.date;
+    document.getElementById('ma-modal-church-name').innerText = ma.church_name;
+    document.getElementById('ma-modal-father-name').innerText = ma.father_name;
+    document.getElementById('ma-modal-bride-or-groom-name').innerText = ma.bride_or_groom_name;
+    document.getElementById('ma-modal-house-name').innerText = ma.house_name;
+    document.getElementById('ma-modal-baptism-name').innerText = ma.baptism_name;
+    document.getElementById('ma-modal-father-parent-name').innerText = ma.father_parent_name;
+    document.getElementById('ma-modal-mother-parent-name').innerText = ma.mother_parent_name;
+    document.getElementById('ma-modal-date-of-birth').innerText = ma.date_of_birth;
+    document.getElementById('ma-modal-baptism-date-place').innerText = ma.baptism_date_place;
+    document.getElementById('ma-modal-date-of-proposed-consent').innerText = ma.date_of_proposed_consent;
+    document.getElementById('ma-modal-vacancy-permission').innerText = ma.vacancy_permission;
+    document.getElementById('ma-modal-generate-cert').href = `/church-admin/generate_marriageadvertisement/${ma.id}/`;
+  }
+
+  function loadkettukkuriDetails(kk) {
+    document.getElementById('kk-modal-place').innerText = kk.place;
+    document.getElementById('kk-modal-date').innerText = kk.date;
+    document.getElementById('kk-modal-church-name').innerText = kk.church_name;
+    document.getElementById('kk-modal-father-name').innerText = kk.father_name;
+    document.getElementById('kk-modal-bride-or-groom-name').innerText = kk.bride_or_groom_name;
+    document.getElementById('kk-modal-house-name').innerText = kk.house_name;
+    document.getElementById('kk-modal-baptism-name').innerText = kk.baptism_name;
+    document.getElementById('kk-modal-father-parent-name').innerText = kk.father_parent_name;
+    document.getElementById('kk-modal-mother-parent-name').innerText = kk.mother_parent_name;
+    document.getElementById('kk-modal-date-of-birth').innerText = kk.date_of_birth;
+    document.getElementById('kk-modal-baptism-date-place').innerText = kk.baptism_date_place;
+    document.getElementById('kk-modal-date-of-proposed-consent').innerText = kk.date_of_proposed_consent;
+    document.getElementById('kk-modal-vacancy-permission').innerText = kk.vacancy_permission;
+    document.getElementById('kk-modal-generate-cert').href = `/church-admin/generate_kettu_kkuri/${kk.id}/`;
+  }
+
+</script>
+
+{% endblock content %}

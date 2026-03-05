@@ -1,0 +1,73 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="image-container ">
+  <img src="{% static 'img/carou.jpg' %}" class=" w-100 img-fluid mb-5" alt="">
+  <div class="overlay-text justify-content-center">
+    <p>Marriage Detail of {{ data.groom_name }}</p>
+  </div>
+</div>
+
+<div class="container">
+<h1>Marriage Full Detail</h1>
+  <!-- Table displaying the houses -->
+  <div class="card my-4">
+    <div class="card-header text-white bg-primary">
+      Marriage Details
+    </div>
+    <div class="card-body">
+
+      <h4 class="card-title">Groom Details</h4>
+      <h5 class="card-title">Krama Number : {{ data.krama_number }}</h5>
+
+      <p class="card-text">
+        <strong>Name:</strong> {{ data.groom_name }}<br>
+        <strong>Parish Name:</strong> {{ data.groom_parish_name }}<br>
+        <strong>Unit:</strong> {{ data.groom_unit }}<br>
+        <strong>House Name:</strong> {{ data.groom_house_name }}<br>
+        <strong>Father Name:</strong> {{ data.groom_father_name }}<br>
+        <strong>Mother Name:</strong> {{ data.groom_mother_name }}<br>
+        <strong>Date of Birth:</strong> {{ data.groom_date_of_birth }}<br>
+        <strong>Baptism Date:</strong> {{ data.groom_baptism_date }}
+      </p>
+      <hr>
+      <h4 class="card-title">Bride Details</h4>
+      <p class="card-text">
+          <strong>Name:</strong> {{ data.bride_name }}<br>
+        <strong>Parish Name:</strong> {{ data.bride_parish_name }}<br>
+        <strong>Unit:</strong> {{ data.bride_unit }}<br>
+        <strong>House Name:</strong> {{ data.bride_house_name }}<br>
+        <strong>Father Name:</strong> {{ data.bride_father_name }}<br>
+        <strong>Mother Name:</strong> {{ data.bride_mother_name }}<br>
+        <strong>Date of Birth:</strong> {{ data.bride_date_of_birth }}<br>
+        <strong>Baptism Date:</strong> {{ data.bride_baptism_date }}
+      </p>
+      <hr>
+      <h4 class="card-title">Witness Details</h4>
+      <p class="card-text">
+        <strong>First Witness:</strong> {{ data.first_witness_name }}<br>
+        <strong>First Witness House:</strong> {{ data.first_witness_house }}<br>
+        <strong>First Witness Parish:</strong> {{ data.first_witness_parish }}<br>
+        <strong>Second Witness:</strong> {{ data.second_witness_name }}<br>
+        <strong>Second Witness House:</strong> {{ data.second_witness_house }}<br>
+        <strong>Second Witness Parish:</strong> {{ data.second_witness_parish }}
+      </p>
+      <hr>
+      <h4 class="card-title">Marriage Details</h4>
+      <p class="card-text">
+        <strong>Date:</strong> {{ data.marriage_date }}<br>
+        <strong>Place:</strong> {{ data.marriage_place }}<br>
+        <strong>Vaidh Name:</strong> {{ data.vaidh_name }}<br>
+        <strong>Remark:</strong> {{ data.remark }}<br>
+      </p>
+      <div class="card-subtitle">
+          <a href="{% url 'generate_marriage_certificate' data.id %}" class="btn btn-success float-end">Print Certificate</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock content %}

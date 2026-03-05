@@ -1,0 +1,604 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="image-container ">
+  <img src="{% static 'img/carou.jpg' %}" class=" w-100 img-fluid mb-2" alt="">
+  <div class="overlay-text justify-content-center">
+    <p>Marriage Registration</p>
+  </div>
+</div>
+
+
+<!-- Toast for success or error messages -->
+<div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+    <div id="toast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="display: none;">
+        <div class="toast-header">
+            <strong class="me-auto" id="toast-header">Success</strong>
+            <small>Just now</small>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div id="toast-body" class="toast-body">
+            This is a success message!
+        </div>
+    </div>
+</div>
+
+<div class="container my-4">
+
+<div class="row my-4">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link tab-link active" id="form-a-tab" data-bs-toggle="tab" href="#form-a" role="tab">Form A</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link tab-link" id="form-b-tab" data-bs-toggle="tab" href="#form-b" role="tab">Form B</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link tab-link" id="form-c-tab" data-bs-toggle="tab" href="#form-c" role="tab">Form C</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link tab-link" id="form-d-tab" data-bs-toggle="tab" href="#form-d" role="tab">Form D</a>
+        </li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-12  border mb-5">
+        <div class="my-3">
+            <div class="tab-content mt-3" id="myTabContent">
+                <div class="tab-pane fade show active" id="form-a" role="tabpanel">
+                    <h2 class="mb-5 mt-4">
+                        Sign of consent</h2>
+                        <form method="post" action="{% url 'sign_of_consent' %}">
+                            {% csrf_token %}
+                                    <div id="SignOfConsentFields"> 
+                                        <div class="row">
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="place-name-soc" class="form-label">Place</label>
+                                            <input type="text" class="form-control" id="place-name-soc" name="place-name-soc" placeholder="Enter Place" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="data-soc" class="form-label">Date</label>
+                                            <input type="datetime-local" class="form-control" id="data-soc" name="data-soc" placeholder="Enter Date" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="church-name-soc" class="form-label">Church Name</label>
+                                        <input type="text" class="form-control" id="church-name-soc" name="church-name-soc" placeholder="Enter Church" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="father-name-soc" class="form-label">Father Name</label>
+                                        <input type="text" class="form-control" id="father-name-soc" name="father-name-soc" placeholder="Enter Father name" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="bride-or-groom-name-soc" class="form-label">Bride or Groom Name</label>
+                                        <input type="text" class="form-control" id="bride-or-groom-name-soc" name="bride-or-groom-name-soc" placeholder="Enter Bride or Groom Name" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="house-name-soc" class="form-label">House Name</label>
+                                        <input type="text" class="form-control" id="house-name-soc" name="house-name-soc" placeholder="Enter House Name" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="baptism-name-soc" class="form-label">Baptism Name</label>
+                                        <input type="text" class="form-control" id="baptism-name-soc" name="baptism-name-soc" placeholder="Enter Baptism Name" required>
+                                        </div>
+                                        <label for="parents-name-soc" class="form-label">Parents Name</label>
+                                        <div class="input-group mb-3">
+                                            <input type="text" class="form-control" id="father-parent-soc" name="father-parent-soc" placeholder="Father Name" aria-label="" required>
+                                            <span class="input-group-text">&</span>
+                                            <input type="text" class="form-control" id="mother-parent-soc" name="mother-parent-soc" placeholder="Mother Name" aria-label="" required>
+                                          </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="date-of-birth-soc" class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="date-of-birth-soc" name="date-of-birth-soc" required>
+                                        </div>
+                                        <div class="mb-3 col-md-12 col-12">
+                                            <label for="baptism-date-place-soc" class="form-label">Baptism - Date,Place</label>
+                                            <input type="text" class="form-control" id="baptism-date-place-soc" placeholder="Enter Baptism - Date,Place" name="baptism-date-place-soc" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="date-of-proposed-soc" class="form-label">Date of proposed consent</label>
+                                            <input type="date" class="form-control" id="date-of-proposed-soc" name="date-of-proposed-soc" required>  
+                                        </div>
+                                        <div class="mb-3 col-md-12 col-12">
+                                            <label for="vacancy-permission-soc" class="form-label">Vacancy, permission granted, required</label>
+                                            <input type="text" class="form-control" id="vacancy-permission-soc" placeholder="Vacancy, permission granted, required" name="vacancy-permission-soc" required>
+                                        </div>
+                                        </div>
+                                        <button type="submit" class="primary-button">Create Sign of Consent</button> 
+                                    </div>  
+                            
+                                    
+                            </form>
+        
+                </div>
+                <div class="tab-pane fade show" id="form-b" role="tabpanel">
+                    <h2 class="mb-5 mt-4">
+                        Marriage Advertisement</h2>
+                        <form method="post" action="{% url 'marriage_advertisement' %}">
+                            {% csrf_token %}
+                                    <div id="MarriageAdvertisement"> 
+                                        <div class="row">
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="place-name-ma" class="form-label">Place</label>
+                                            <input type="text" class="form-control" id="place-name-ma" name="place-name-ma" placeholder="Enter Place" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="date-ma" class="form-label">Date</label>
+                                            <input type="datetime-local" class="form-control" id="date-ma" name="date-ma" placeholder="Enter Date" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="church-name-ma" class="form-label">Church Name</label>
+                                        <input type="text" class="form-control" id="church-name-ma" name="church-name-ma" placeholder="Enter Church" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="father-name-ma" class="form-label">Father Name</label>
+                                        <input type="text" class="form-control" id="father-name-ma" name="father-name-ma" placeholder="Enter Father name" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="bride-or-groom-name-ma" class="form-label">Bride or Groom Name</label>
+                                        <input type="text" class="form-control" id="bride-or-groom-name-ma" name="bride-or-groom-name-ma" placeholder="Enter Bride or Groom Name" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="house-name-ma" class="form-label">House Name</label>
+                                        <input type="text" class="form-control" id="house-name-ma" name="house-name-ma" placeholder="Enter House Name" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="baptism-name-ma" class="form-label">Baptism Name</label>
+                                        <input type="text" class="form-control" id="baptism-name-ma" name="baptism-name-ma" placeholder="Enter Baptism Name" required>
+                                        </div>
+                                        <label for="parents-name-ma" class="form-label">Parents Name</label>
+                                        <div class="input-group mb-3">
+                                            <input type="text" class="form-control" id="father-parent-ma" name="father-parent-ma" placeholder="Father Name" aria-label="" required>
+                                            <span class="input-group-text">&</span>
+                                            <input type="text" class="form-control" id="mother-parent-ma" name="mother-parent-ma" placeholder="Mother Name" aria-label="" required>
+                                          </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="date-of-birth-ma" class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="date-of-birth-ma" name="date-of-birth-ma" required> 
+                                        </div>
+                                        <div class="mb-3 col-md-12 col-12">
+                                            <label for="baptism-date-place-ma" class="form-label">Baptism - Date,Place</label>
+                                            <input type="text" class="form-control" id="baptism-date-place-ma" placeholder="Enter Baptism - Date,Place" name="baptism-date-place-ma" required>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="date-of-proposed-ma" class="form-label">Date of proposed consent</label>
+                                            <input type="date" class="form-control" id="date-of-proposed-ma" name="date-of-proposed-ma" required>
+                                        </div>
+                                        <div class="mb-3 col-md-12 col-12">
+                                            <label for="vacancy-permission-ma" class="form-label">Vacancy, permission granted, required</label>
+                                            <input type="text" class="form-control" id="vacancy-permission-ma" placeholder="Vacancy, permission granted, required" name="vacancy-permission-ma" required>
+                                        </div>
+                                        </div>
+                                        <button type="submit" class="primary-button">Create Marriage Advertisement</button> 
+                                    </div>  
+                            
+                                    
+                            </form>
+        
+                </div>
+                <div class="tab-pane fade show" id="form-c" role="tabpanel">
+                    <h2 class="mb-5 mt-4">
+                        ദേശകുറി / കെട്ടുകുറി </h2>
+                        <form method="post" action="{% url 'kettu_kkuri' %}">
+                            {% csrf_token %}
+                                    <div id="KettuKkuri"> 
+                                        <div class="row">
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                                <label for="place-name-kk" class="form-label">Place</label>
+                                                <input type="text" class="form-control" id="place-name-kk" name="place-name-kk" placeholder="Enter Place" required>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                                <label for="date-kk" class="form-label">Date</label>
+                                                <input type="datetime-local" class="form-control" id="date-kk" name="date-kk" placeholder="Enter Date" required>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="church-name-kk" class="form-label">Church Name</label>
+                                            <input type="text" class="form-control" id="church-name-kk" name="church-name-kk" placeholder="Enter Church" required>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="father-name-kk" class="form-label">Father Name</label>
+                                            <input type="text" class="form-control" id="father-name-kk" name="father-name-kk" placeholder="Enter Father name" required>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="bride-or-groom-name-kk" class="form-label">Bride or Groom Name</label>
+                                            <input type="text" class="form-control" id="bride-or-groom-name-kk" name="bride-or-groom-name-kk" placeholder="Enter Bride or Groom Name" required>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="house-name-kk" class="form-label">House Name</label>
+                                            <input type="text" class="form-control" id="house-name-kk" name="house-name-kk" placeholder="Enter House Name" required>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="baptism-name-kk" class="form-label">Baptism Name</label>
+                                            <input type="text" class="form-control" id="baptism-name-kk" name="baptism-name-kk" placeholder="Enter Baptism Name" required>
+                                            </div>
+                                            <label for="parents-name-kk" class="form-label">Parents Name</label>
+                                            <div class="input-group mb-3">
+                                                <input type="text" class="form-control" id="father-parent-kk" name="father-parent-kk" placeholder="Father Name" aria-label="" required>
+                                                <span class="input-group-text">&</span>
+                                                <input type="text" class="form-control" id="mother-parent-kk" name="mother-parent-kk" placeholder="Mother Name" aria-label="" required>
+                                              </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="date-of-birth-kk" class="form-label">Date of Birth</label>
+                                            <input type="date" class="form-control" id="date-of-birth-kk" name="date-of-birth-kk" required>
+                                            </div>
+                                            <div class="mb-3 col-md-12 col-12">
+                                                <label for="baptism-date-place-kk" class="form-label">Baptism - Date,Place</label>
+                                                <input type="text" class="form-control" id="baptism-date-place-kk" placeholder="Enter Baptism - Date,Place" name="baptism-date-place-kk" required>
+                                            </div>
+                                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                                <label for="date-of-proposed-kk" class="form-label">Date of proposed consent</label>
+                                                <input type="date" class="form-control" id="date-of-proposed-kk" name="date-of-proposed-kk" required>
+                                            </div>
+                                            <div class="mb-3 col-md-12 col-12">
+                                                <label for="vacancy-permission-kk" class="form-label">Vacancy, permission granted, required</label>
+                                                <input type="text" class="form-control" id="vacancy-permission-kk" placeholder="Vacancy, permission granted, required" name="vacancy-permission-kk" required>
+                                            </div>
+                                            </div>
+                                        <button type="submit" class="primary-button">Create KettuKkuri </button> 
+                                    </div>  
+                            </form>
+                </div>
+                <div class="tab-pane fade show" id="form-d" role="tabpanel">
+                    <h2 class="mb-5 mt-4">Marriage Certificate Form</h2>
+                    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">       
+                    <li class="nav-item me-2" role="presentation">
+                        <button class="nav-link active primary-button rounded-pill" id="pills-groom-tab" data-bs-toggle="pill" data-bs-target="#pills-groom" type="button" role="tab" aria-controls="pills-groom" aria-selected="true">Groom</button>
+                    </li>
+                    <li class="nav-item me-2" role="presentation">
+                        <button class="nav-link primary-button rounded-pill" id="pills-bride-tab" data-bs-toggle="pill" data-bs-target="#pills-bride" type="button" role="tab" aria-controls="pills-bride" aria-selected="false">Bride</button>
+                    </li>
+                    <li class="nav-item " role="presentation">
+                        <button class="nav-link primary-button rounded-pill" id="pills-witnesses-tab" data-bs-toggle="pill" data-bs-target="#pills-witnesses" type="button" role="tab" aria-controls="pills-witnesses" aria-selected="false">Witnesses</button>
+                    </li>
+                    </ul>
+                    <form id="marriage-registration">
+                    {% csrf_token %}
+                    <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pills-groom" role="tabpanel" aria-labelledby="pills-groom-tab">
+                            <div class="row">
+                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="groomparish" class="form-label">Groom Parish</label>
+                                <div class="input-group">
+                                <select class="form-control" id="groomparish" name="groomparish">
+                                    <option value="">Select Parish</option>
+                                    <option value="other">Other Parish</option>
+                                    <option value="current">Current Parish</option>
+                                </select>
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </span>
+                                </div>
+                            </div>
+                        
+                            <div id="groomotherParishFields" style="display: none;"> 
+                                <div class="row">
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="other-parish-name" class="form-label">Parish</label>
+                                    <input type="text" class="form-control" id="other-parish-name" name="other-parish-name" placeholder="Enter Parish">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="other-parish-unit" class="form-label">Unit</label>
+                                    <input type="text" class="form-control" id="other-parish-unit" name="other-parish-unit" placeholder="Enter Unit">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-house-name" class="form-label">House Name</label>
+                                <input type="text" class="form-control" id="other-parish-house-name" name="other-parish-house-name" placeholder="Enter parish">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-groom-name" class="form-label">Groom Name</label>
+                                <input type="text" class="form-control" id="other-parish-groom-name" name="other-parish-groom-name" placeholder="Enter Groom name">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-groom-father-name" class="form-label">Father Name</label>
+                                <input type="text" class="form-control" id="other-parish-groom-father-name" name="other-parish-groom-father-name" placeholder="Enter Father">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-groom-mother-name" class="form-label">Mother Name</label>
+                                <input type="text" class="form-control" id="other-parish-groom-mother-name" name="other-parish-groom-mother-name" placeholder="Enter Mother">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-groom-dateofbirth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="other-parish-groom-dateofbirth" name="other-parish-groom-dateofbirth">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-groom-baptismdate" class="form-label">Baptism Date</label>
+                                <input type="date" class="form-control" id="other-parish-groom-baptismdate" name="other-parish-groom-baptismdate">
+                                </div>
+                                </div> 
+                            </div>  
+                                <div id="groomcurrentParishFields" style="display: none;"> 
+                                <div class="row">
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="groom-parish-name" class="form-label">Parish</label>
+                                    <input type="text" class="form-control" id="groom-parish-name" name="groom-parish-name" placeholder="Idukki Idavaka" value="Idukki Idavaka" readonly>
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="groom-units" class="form-label">Select Unit</label>
+                                    <div class="input-group">
+                                    <select class="form-control" id="groom-units" name="groom-units">
+                                        <option value=""></option>
+                                    </select>
+                                    <span class="input-group-text">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                    </span>
+                                    </div>
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="groom-house" class="form-label">Select House</label>
+                                    <div class="input-group">
+                                        <select class="form-control" id="groom-house" name="groom-house">
+                                        <option value=""></option>
+                                        </select>
+                                        <span class="input-group-text">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                        </span>
+                                    </div>
+                                    </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="groom-father-name" class="form-label">Father Name</label>
+                                        <input type="text" class="form-control" id="groom-father-name" name="groom-father-name" placeholder="groom-father-name" readonly>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="groom-name" class="form-label">Select Groom</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="groom-name" name="groom-name">
+                                            <option value=""></option>
+                                            </select>
+                                            <span class="input-group-text">
+                                            <i class="fa-solid fa-arrow-down"></i>
+                                            </span>
+                                        </div>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="groom-mother" class="form-label">Mother</label>
+                                            <input type="text" class="form-control" name="groom-mother" id="groom-mother" placeholder="Enter Mother" readonly>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="groom_date_of_birth" class="form-label">Date of Birth</label>
+                                            <input type="text" class="form-control" id="groom_date_of_birth" name="groom_date_of_birth" readonly>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="groom-baptism-date" class="form-label">Baptism Date</label>
+                                            <input type="text" class="form-control" id="groom-baptism-date" name="groom-baptism-date" readonly>
+                                        </div>
+                                </div>
+                                </div> 
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-bride" role="tabpanel" aria-labelledby="pills-bride-tab">
+                            <!-- ////// bride section -->
+                            <div class="row">
+                            <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="brideparish" class="form-label">Bride Parish</label>
+                                <div class="input-group">
+                                <select class="form-control" id="brideparish" name="brideparish">
+                                    <option value="">Select Parish</option>
+                                    <option value="other">Other Parish</option>
+                                    <option value="current">Current Parish</option>
+                                </select>
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </span>
+                                </div>
+                            </div>
+                        
+                            <div id="brideotherParishFields" style="display: none;"> 
+                                <div class="row">
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="other-parish-name" class="form-label">Parish</label>
+                                    <input type="text" class="form-control" id="other-parish-name" name="other-parish-name" placeholder="Enter Parish">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="other-parish-unit" class="form-label">Unit</label>
+                                    <input type="text" class="form-control" id="other-parish-unit" name="other-parish-unit" placeholder="Enter Unit">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-house-name" class="form-label">House Name</label>
+                                <input type="text" class="form-control" id="other-parish-house-name" name="other-parish-house-name" placeholder="Enter parish">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-bride-name" class="form-label">bride Name</label>
+                                <input type="text" class="form-control" id="other-parish-bride-name" name="other-parish-bride-name" placeholder="Enter bride name">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-bride-father-name" class="form-label">Father Name</label>
+                                <input type="text" class="form-control" id="other-parish-bride-father-name" name="other-parish-bride-father-name" placeholder="Enter Father">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-bride-mother-name" class="form-label">Mother Name</label>
+                                <input type="text" class="form-control" id="other-parish-bride-mother-name" name="other-parish-bride-mother-name" placeholder="Enter Father">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-bride-dateofbirth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="other-parish-bride-dateofbirth" name="other-parish-bride-dateofbirth">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                <label for="other-parish-bride-baptismdate" class="form-label">Baptism Date</label>
+                                <input type="date" class="form-control" id="other-parish-bride-baptismdate" name="other-parish-bride-baptismdate">
+                                </div>
+                                </div> 
+                            </div>  
+                                <div id="bridecurrentParishFields" style="display: none;"> 
+                                <div class="row">
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="bride-parish-name" class="form-label">Parish</label>
+                                    <input type="text" class="form-control" id="bride-parish-name" name="bride-parish-name" placeholder="Idukki Idavaka" value="Idukki Idavaka" readonly>
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="bride-units" class="form-label">Select Unit</label>
+                                    <div class="input-group">
+                                    <select class="form-control" id="bride-units" name="bride-units">
+                                        <option value=""></option>
+                                    </select>
+                                    <span class="input-group-text">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                    </span>
+                                    </div>
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="bride-house" class="form-label">Select House</label>
+                                    <div class="input-group">
+                                        <select class="form-control" id="bride-house" name="bride-house">
+                                        <option value=""></option>
+                                        </select>
+                                        <span class="input-group-text">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                        </span>
+                                    </div>
+                                    </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="bride-father-name" class="form-label">Father Name</label>
+                                        <input type="text" class="form-control" id="bride-father-name" name="bride-father-name" placeholder="bride-father-name" readonly>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                        <label for="bride-name" class="form-label">Select bride</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="bride-name" name="bride-name">
+                                            <option value=""></option>
+                                            </select>
+                                            <span class="input-group-text">
+                                            <i class="fa-solid fa-arrow-down"></i>
+                                            </span>
+                                        </div>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="bride-mother" class="form-label">Mother</label>
+                                            <input type="text" class="form-control" name="bride-mother" id="bride-mother" placeholder="Enter Mother" readonly>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="bride_date_of_birth" class="form-label">Date of Birth</label>
+                                            <input type="text" class="form-control" id="bride_date_of_birth" name="bride_date_of_birth" readonly>
+                                        </div>
+                                        <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                            <label for="bride-baptism-date" class="form-label">Baptism Date</label>
+                                            <input type="text" class="form-control" id="bride-baptism-date" name="bride-baptism-date" readonly>
+                                        </div>
+                                </div>
+                                </div> 
+                        </div>
+                                <!-- Submit Button -->
+                    </div>
+                    <div class="tab-pane fade" id="pills-witnesses" role="tabpanel" aria-labelledby="pills-witnesses-tab">
+                                <div class="row">
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="first-witness-name" class="form-label">First Witness Name</label>
+                                    <input type="text" class="form-control" id="first-witness-name" name="first-witness-name" placeholder="First Witness Name">
+                                </div>
+                                <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="first-witness-house" class="form-label">First Witness House Name</label>
+                                    <input type="text" class="form-control" id="first-witness-house" name="first-witness-house" placeholder="First Witness House Name">
+                                    </div>
+                                    <div class="mb-3 col-lg-12 col-md-12 col-12">
+                                    <label for="first-witness-parish" class="form-label">First Witness Parish</label>
+                                    <input type="text" class="form-control" id="first-witness-parish" name="first-witness-parish" placeholder="First Witness Parish">
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="second-witness-name" class="form-label">Second Witness Name</label>
+                                    <input type="text" class="form-control" id="second-witness-name" name="second-witness-name" placeholder="Second Witness Name">
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="second-witness-house" class="form-label">Second Witness House Name</label>
+                                    <input type="text" class="form-control" id="second-witness-house" name="second-witness-house" placeholder="Second Witness House Name">
+                                    </div>
+                                    <div class="mb-3 col-lg-12 col-md-12 col-12">
+                                    <label for="second-witness-parish" class="form-label">Second Witness Parish</label>
+                                    <input type="text" class="form-control" id="second-witness-parish" name="second-witness-parish" placeholder="Second Witness Parish">
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="marriage-date" class="form-label">Marriage Date</label>
+                                    <input type="text" class="form-control" id="marriage-date" name="marriage-date" placeholder="yyyy-mm-dd">
+                                    </div>
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="marriage-place" class="form-label">Marriage Place</label>
+                                    <input type="text" class="form-control" id="marriage-place" name="marriage-place" placeholder="Marriage Place">
+                                    </div>
+                                    <div class="mb-3 col-lg-12 col-md-12 col-12">
+                                    <label for="ashirvadicha-vaidh-name" class="form-label">Aashirvadicha Vaidhikante Name</label>
+                                    <input type="text" class="form-control" id="ashirvadicha-vaidh-name" name="ashirvadicha-vaidh-name" placeholder="Name">
+                                    </div>
+                                    
+                                    <div class="mb-3 col-lg-6 col-md-6 col-12">
+                                    <label for="remark" class="form-label">Remark</label>
+                                    <div class="form-floating">
+                                        <textarea class="form-control" placeholder="Leave a remark here" id="remark" name="remark" style="height: 100px"></textarea>
+                                        <label for="floatingTextarea2">Remark</label>
+                                    </div>
+                                    </div>
+                                    <div class="mb-3 col-lg-12 col-md-12 col-12">
+                                        <label for="Achan-email" class="form-label">Email for Verification</label>
+                                        <input type="email" class="form-control" id="Achan-email" name="Achan-email" aria-describedby="emailHelp" placeholder="amjadpvamd@gmail.com" value="amjadpvamd@gmail.com" readonly>
+                                        <div id="emailHelp" class="form-text">A confirmation mail will be send after save information.</div>
+                                    </div>
+                                </div>
+                                <!-- Submit Button -->
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                                    <label class="form-check-label" for="exampleCheck1">I accept to create certificate</label>
+                                </div>
+                                <button type="submit" class="primary-button mb-3">Save form information</button>
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+    
+<script>
+    document.getElementById("marriage-registration").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+
+        // Dynamically add groom-house-id and bride-house-id from the selected options
+        const groomHouseSelect = document.getElementById("groom-house");
+        const brideHouseSelect = document.getElementById("bride-house");
+
+        if (groomHouseSelect) {
+            const groomSelectedOption = groomHouseSelect.options[groomHouseSelect.selectedIndex];
+            const groomHouseId = groomSelectedOption.getAttribute("data-house-id") || "";
+            formData.append("groom-house-id", groomHouseId);
+        }
+
+        if (brideHouseSelect) {
+            const brideSelectedOption = brideHouseSelect.options[brideHouseSelect.selectedIndex];
+            const brideHouseId = brideSelectedOption.getAttribute("data-house-id") || "";
+            formData.append("bride-house-id", brideHouseId);
+        }
+
+        const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+        fetch("{% url 'save_marriage_form' %}", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-CSRFToken": csrfToken,
+            },
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                if (data.success) {
+                    showToast(data.message, "success");
+
+                    // Redirect after success
+                    setTimeout(() => {
+                        window.location.href = "/church-admin/marriage-certification"; // Replace with the desired URL
+                    }, 2000); // Optional delay (e.g., 2 seconds) before redirecting
+                    
+                } else {
+                    showToast("Failed to save marriage form.", "error");
+                }
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                showToast("An error occurred. Please try again.", "error");
+            });
+    });
+</script>
+
+{% endblock content %}

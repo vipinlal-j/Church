@@ -1,0 +1,95 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="image-container ">
+  <img src="{% static 'img/carou.jpg' %}" class=" w-100 img-fluid mb-5" alt="">
+  <div class="overlay-text justify-content-center">
+    <p>House Members</p>
+  </div>
+</div>
+
+
+<div class="container mb-5">
+
+    <h1>
+       House Name : {{house_owner.house_name}} <br>
+    <span class="display-6">{{house_owner.father_name}}'s family</span>
+    </h1>
+    <div class="d-flex justify-content-lg-end mb-3">
+      <a href="{% url 'export_house_details_to_excel' house_owner.id  %}"  class="primary-button mb-3 me-2">Export to Excel</a>
+    </div>
+  <div class="table-responsive">
+    <table class="table table-bordered border-dark">
+      <thead>
+        <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Type</th>
+        <th scope="col">age</th>
+        <th scope="col">gender</th>
+        <th scope="col">Contact Number</th>
+        <th scope="col">date of birth</th>
+        <th scope="col">date of baptism</th>
+        <th scope="col">date of marriage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+            <td>{{house_owner.father_name}}</td>
+            <td>{{house_owner.member_type}}</td>
+            <td>{{house_owner.age}}</td>
+            <td>{{house_owner.gender}}</td>
+            <td>{{house_owner.contact_number}}</td>
+            <td>{{house_owner.date_of_birth}}</td>
+            <td>{{house_owner.date_of_baptism}}</td>
+            <td>{{house_owner.wedding_date}}</td>
+
+            
+          </tr>
+          <tr>
+            <td>{{house_owner.mother_name}}</td>
+            <td>{{house_owner.mother_type}}</td>
+            <td>{{house_owner.mother_age}}</td>
+            <td>{{house_owner.mother_gender}}</td>
+            <td>{{house_owner.mother_contact_number}}</td>
+            <td>{{house_owner.mother_date_of_birth}}</td>
+            <td>{{house_owner.wedding_date}}</td>
+          </tr>
+          {% for house in data %}
+          <tr>
+            <td>{{house.name}}</td>
+            <td>{{house.type}}</td>
+            <td>{{house.age}}</td>
+            <td>{{house.gender}}</td>
+            <td>{{house.contact_number}}</td>
+            <td>{{house.date_of_birth}}</td>
+            <td>{{house.date_of_baptism}}</td>
+            <td>{{house.wedding_date}}</td>
+          </tr>
+          {% endfor %}
+          {% for house in nephews %}
+          <tr>
+            <td>{{house.name}}</td>
+            <td class="text-truncate">{{house.type}} of {{house.father.name}} and {{house.mother.name}}</td>
+            <td>{{house.age}}</td>
+            <td>{{house.gender}}</td>
+            <td></td>
+            <td>{{house.date_of_birth}}</td>
+            <td>
+              {% if house.date_of_baptism %}
+              {{house.date_of_baptism}}
+              {% else %}
+              Not added
+              {% endif %}
+            </td>
+            <td></td>
+          </tr>
+          {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock content %}

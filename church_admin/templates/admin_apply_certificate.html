@@ -1,0 +1,111 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="image-container ">
+  <img src="{% static 'img/carou.jpg' %}" class=" w-100 img-fluid mb-5" alt="">
+  <div class="overlay-text justify-content-center">
+    <p>Certificate</p>
+  </div>
+</div>
+
+<!-- Announcement -->
+
+<div class="container">
+  <div class="row">
+    <h1 class="mb-5">Applied for Certificate</h1>
+      
+      <div class="container">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link tab-link active" id="baptism-tab" data-bs-toggle="tab" href="#baptism" role="tab">Baptism</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link tab-link" id="birthcerticate-tab" data-bs-toggle="tab" href="#birthcerticate" role="tab">Birth Certificate</a>
+        </li>
+      </ul>
+      </div>
+
+
+      <div class="tab-content mt-3" id="myTabContent">
+        <div class="tab-pane fade show active" id="baptism" role="tabpanel">
+          <div class="container-fluid px-5 my-5">
+      
+            <div class="table-responsive shadow" id="baptism-table">
+              <table class="table table-light  table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Groom or Bride Name</th>
+                    <th scope="col">Date</th>             
+                    <th scope="col">Father Name</th>
+                    <th scope="col">Parents</th>
+                    <th scope="col"></th>
+                </tr>
+                </thead>
+                <tbody>
+                  
+                        <tr>
+                          <td>{{ soc.id }}</td>
+                            <td>{{ soc.bride_or_groom_name }}</td>
+                              <td>{{ soc.date  }}</td>
+                            <td>{{ soc.father_name }} </td>
+                              <td>{{ soc.father_parent_name }} & {{ soc.mother_parent_name }}</td>
+                            <td class="text-center">
+                              <button class="primary-button btn-1" data-bs-toggle="modal" data-bs-target="#signOfConsentModal">
+                              Show Full Details
+                            </button></td>
+                        </tr>
+                      
+                </tbody>
+              </table>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="tab-content mt-3" id="myTabContent">
+          <div class="tab-pane fade" id="birthcerticate" role="tabpanel">
+            <div class="container-fluid px-5 my-5">
+        
+              <div class="table-responsive shadow" id="birthcerticate-table">
+                <table class="table table-light  table-hover">
+                  <thead>
+                    <tr>
+                      <th scope="col">Id</th>
+                      <th scope="col">Groom or Bride Name</th>
+                      <th scope="col">Date</th>             
+                      <th scope="col">Father Name</th>
+                      <th scope="col">Parents</th>
+                      <th scope="col"></th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    
+                          <tr>
+                            <td>hi</td>
+                              <td>{{ soc.bride_or_groom_name }}</td>
+                                <td>{{ soc.date  }}</td>
+                              <td>{{ soc.father_name }} </td>
+                                <td>{{ soc.father_parent_name }} & {{ soc.mother_parent_name }}</td>
+                              <td class="text-center">
+                                <button class="primary-button btn-1" data-bs-toggle="modal" data-bs-target="#signOfConsentModal">
+                                Show Full Details
+                              </button></td>
+                          </tr>
+                        
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            </div>
+          </div>
+
+  </div>
+
+</div>
+
+
+{% endblock content %}

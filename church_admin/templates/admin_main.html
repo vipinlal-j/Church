@@ -1,0 +1,125 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="image-container ">
+  <img src="{% static 'img/carou.jpg' %}" class=" w-100 img-fluid mb-5" alt="">
+  <div class="overlay-text justify-content-center">
+    <p>Hi Welcome Back Admin</p>
+  </div>
+</div>
+
+<!-- Announcement -->
+
+<div class="container-xl">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-3 col-md-3 col-sm-6 col-6 mb-3">
+        <div class="card" style="width: auto;">
+          <div class="card-body">
+            <h5 class="card-title mb-5">
+              Register Marriage</h5>
+              <a href="{% url 'marriage' %}" class="text-decoration-none"><button type="submit" class="primary-button mb-1">Register</button></a>
+            <div> 
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-6 col-6 mb-3">
+        <div class="card" style="width: auto;">
+          <div class="card-body">
+            <h5 class="card-title mb-5">
+              Baptism Requests</h5>
+            <div><button type="submit" class="primary-button mb-1">View All</button> </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-6 col-6 mb-3">
+        <div class="card" style="width: auto;">
+          <div class="card-body">
+            <h5 class="card-title mb-5">
+              Birth Certificate</h5>
+            <div><button type="submit" class="primary-button mb-1">View All</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-6 col-6 mb-3">
+        <div class="card" style="width: auto;">
+          <div class="card-body">
+            <h5 class="card-title mb-5">
+              Donation name</h5>
+            <div><button type="submit" class="primary-button mb-1">View All</button> </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container mb-5">
+  <nav class="navbar">
+    <div class="container">
+      <!-- "All Certificates" button at the start -->
+      <div class="d-flex justify-content-lg-start mb-3">
+        <button class="primary-button mb-3 me-2">All Certificates</button>
+        <a href="{% url 'export_parish_to_excel' %}"  class=" mb-3 me-2">
+          <button class="primary-button">Export to Excel</button>
+        </a>
+      </div>
+  
+      <!-- Search Bar, Filter Dropdown, and Go Button -->
+      <div class="d-flex flex-column gap-0 ">
+        <!-- Search Bar -->
+        <form class="d-flex mb-3">
+          <input class="form-control me-1 rounded-pill" type="search" name="filter_name" placeholder="Search by House Name" aria-label="Search" value="{{ filter_name }}">
+          <button class="btn border-0" type="submit">
+            <i class="fa fa-search fa-lg" aria-hidden="true"></i>
+          </button>
+        </form>
+  
+        <!-- Filter Dropdown and Go Button -->
+        <div class="d-flex justify-content-end">
+          <div class="btn-group">
+            <button type="button" class="btn dropdown-toggle dropdown-toggle-split rounded-pill text-dark " data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 0.875em;border: 1px solid #ced4da; box-shadow: 0px 2px 5px var(--bs-gray-500);">
+              <span class="text-dark">Filter</span>
+            </button>
+            <ul class="dropdown-menu" name="sort_by">
+              <li><a class="dropdown-item" href="?sort_by=house_name{% if filter_name %}&filter_name={{ filter_name }}{% endif %}#marriage-table">Sort by House Name</a></li>
+              <li><a class="dropdown-item" href="?sort_by=unit{% if filter_name %}&filter_name={{ filter_name }}{% endif %}#marriage-table">Sort by Unit</a></li>
+              <li><a class="dropdown-item" href="?sort_by=father_name{% if filter_name %}&filter_name={{ filter_name }}{% endif %}#marriage-table">Sort by Father Name</a></li>
+            </ul>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+    <!-- Filter and Sort Options -->
+  <div class="table-responsive" id="marriage-table">
+    <table class="table table-bordered border-dark">
+      <thead>
+        <tr>
+          <th scope="col">Unit</th>
+          <th scope="col">House Name</th>
+          <th scope="col">Father Name - Mother Name</th>
+          <th scope="col">Contact Number</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for house in data %}
+        <tr>
+          <td>{{ house.unit }}</td>
+          <td><a href="{% url 'members' house.id %}">{{ house.house_name }} - {{ house.father_name }}</a></td>
+          <td>{{ house.father_name }} - {{ house.mother_name }}</td>
+          <td>{{ house.contact_number }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+{% endblock content %}
